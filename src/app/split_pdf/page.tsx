@@ -123,12 +123,12 @@ export default function SplitPDF() {
             description="Select ranges to extract pages from your PDF file."
         >
             {downloadUrl ? (
-                <div className="text-center bg-white p-10 rounded-2xl shadow-xl animate-in fade-in zoom-in duration-300 max-w-lg w-full">
+                <div className="text-center bg-white dark:bg-slate-900 p-10 rounded-2xl shadow-xl animate-in fade-in zoom-in duration-300 max-w-lg w-full">
                     <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
                         <ArrowRight size={40} />
                     </div>
-                    <h2 className="text-3xl font-bold text-gray-800 mb-2">Success!</h2>
-                    <p className="text-gray-600 mb-8 text-lg">Your split PDF is ready to download.</p>
+                    <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">Success!</h2>
+                    <p className="text-gray-600 dark:text-gray-300 mb-8 text-lg">Your split PDF is ready to download.</p>
 
                     <div className="flex flex-col gap-4">
                         <a
@@ -145,7 +145,7 @@ export default function SplitPDF() {
                                 setSelectedPages([]);
                                 setRangeInput('');
                             }}
-                            className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-4 rounded-xl font-medium transition-colors border border-gray-200"
+                            className="bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200 px-6 py-4 rounded-xl font-medium transition-colors border border-gray-200 dark:border-slate-700"
                         >
                             Process another file
                         </button>
@@ -156,38 +156,38 @@ export default function SplitPDF() {
             ) : (
                 <div className="w-full flex flex-col items-center gap-6">
                     {/* Toolbar */}
-                    <div className="w-full bg-white p-4 rounded-xl shadow-md border border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6 sticky top-20 z-40 transition-shadow">
+                    <div className="w-full bg-white dark:bg-slate-900 p-4 rounded-xl shadow-md border border-gray-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6 sticky top-20 z-40 transition-shadow">
                         <div className="flex items-center gap-4 w-full md:w-auto">
-                            <div className="bg-red-50 p-3 rounded-full text-[#E5322D]">
+                            <div className="bg-red-50 dark:bg-red-900/20 p-3 rounded-full text-[#E5322D]">
                                 <GripHorizontal size={24} />
                             </div>
                             <div className="flex flex-col">
-                                <h3 className="font-bold text-gray-900 leading-tight">Extract Pages</h3>
-                                <p className="text-xs text-gray-500">Click pages to select</p>
+                                <h3 className="font-bold text-gray-900 dark:text-gray-100 leading-tight">Extract Pages</h3>
+                                <p className="text-xs text-gray-500 dark:text-gray-400">Click pages to select</p>
                             </div>
                         </div>
 
                         {/* Range Input Control */}
-                        <div className="flex-1 w-full md:max-w-md bg-gray-50 flex items-center px-4 py-2 rounded-lg border focus-within:border-[#E5322D] focus-within:ring-1 focus-within:ring-[#E5322D] transition-all">
-                            <span className="text-gray-400 text-sm font-medium mr-2">Range:</span>
+                        <div className="flex-1 w-full md:max-w-md bg-gray-50 dark:bg-slate-800 flex items-center px-4 py-2 rounded-lg border dark:border-slate-700 focus-within:border-[#E5322D] focus-within:ring-1 focus-within:ring-[#E5322D] transition-all">
+                            <span className="text-gray-400 dark:text-gray-500 text-sm font-medium mr-2">Range:</span>
                             <input
                                 type="text"
                                 value={rangeInput}
                                 onChange={handleRangeInputChange}
                                 placeholder="e.g. 1, 5-8, 10"
-                                className="bg-transparent border-none focus:ring-0 text-gray-800 w-full font-mono text-sm"
+                                className="bg-transparent border-none focus:ring-0 text-gray-800 dark:text-gray-200 w-full font-mono text-sm placeholder-gray-400 dark:placeholder-gray-600"
                             />
                         </div>
 
                         <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-                            <span className="text-sm font-semibold text-gray-700 whitespace-nowrap bg-gray-100 px-3 py-1 rounded-full">
+                            <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap bg-gray-100 dark:bg-slate-800 px-3 py-1 rounded-full">
                                 {selectedPages.length} selected
                             </span>
 
                             {selectedPages.length > 0 && (
                                 <button
                                     onClick={() => { setSelectedPages([]); setRangeInput(''); }}
-                                    className="flex items-center gap-1.5 text-xs font-bold text-[#E5322D] bg-red-50 hover:bg-red-100 px-3 py-2 rounded-lg transition-colors uppercase tracking-wider"
+                                    className="flex items-center gap-1.5 text-xs font-bold text-[#E5322D] bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/40 px-3 py-2 rounded-lg transition-colors uppercase tracking-wider"
                                 >
                                     <XSquare size={14} /> Clear
                                 </button>
@@ -196,7 +196,7 @@ export default function SplitPDF() {
                     </div>
 
                     {/* Grid */}
-                    <div className="w-full bg-white rounded-2xl shadow-xl p-8 min-h-[500px] border border-gray-100">
+                    <div className="w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 min-h-[500px] border border-gray-100 dark:border-slate-800">
                         <PDFThumbnailGrid
                             file={file}
                             selectedPages={selectedPages}

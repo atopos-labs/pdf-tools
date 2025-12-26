@@ -72,8 +72,8 @@ const PDFCoverThumbnail = memo(function PDFCoverThumbnail({ file, className }: P
     return (
         <div className={`relative overflow-hidden ${className}`}>
             {isLoading && (
-                <div className="absolute inset-0 flex items-center justify-center bg-gray-50 z-10">
-                    <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-50 dark:bg-slate-800 z-10">
+                    <Loader2 className="w-6 h-6 animate-spin text-gray-400 dark:text-gray-500" />
                 </div>
             )}
             <canvas ref={canvasRef} className="w-full h-full object-contain" />

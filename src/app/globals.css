@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* @plugin "tailwindcss-animate"; */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* I EAT PDF Palette */
@@ -7,11 +9,18 @@
   --mustard: #FFD700;
   --charcoal: #1F2937;
 
-  --background: #F9FAFB;
+  --background: #F3F0EC;
   --foreground: var(--charcoal);
 
   --font-heading: var(--font-fredoka);
   --font-body: var(--font-nunito);
+}
+
+.dark {
+  --background: #0B0F19;
+  --foreground: #F3F4F6;
+  --buttermilk: #1a1f2e;
+  /* Darker variant for dark mode cards */
 }
 
 body {

@@ -59,10 +59,10 @@ export default function PDFThumbnailGrid({ file, selectedPages, onTogglePage }: 
                     )}
                 >
                     <div className={clsx(
-                        "relative rounded-lg overflow-hidden border-2 shadow-sm transition-all duration-200 w-full aspect-[1/1.4] bg-gray-100 flex items-center justify-center",
+                        "relative rounded-lg overflow-hidden border-2 shadow-sm transition-all duration-200 w-full aspect-[1/1.4] bg-gray-100 dark:bg-slate-800 flex items-center justify-center",
                         selectedPages.includes(pageNum)
                             ? "border-[#E5322D] ring-4 ring-[#E5322D]/20 shadow-md"
-                            : "border-transparent border-gray-200 hover:border-gray-400 hover:shadow-md"
+                            : "border-transparent border-gray-200 dark:border-slate-700 hover:border-gray-400 dark:hover:border-slate-500 hover:shadow-md"
                     )}>
                         <PDFPageThumbnail pdf={pdfDoc} pageNumber={pageNum} />
 
@@ -83,7 +83,7 @@ export default function PDFThumbnailGrid({ file, selectedPages, onTogglePage }: 
 
                     <span className={clsx(
                         "mt-2 text-sm font-medium transition-colors",
-                        selectedPages.includes(pageNum) ? "text-[#E5322D] font-bold" : "text-gray-500"
+                        selectedPages.includes(pageNum) ? "text-[#E5322D] font-bold" : "text-gray-500 dark:text-gray-400"
                     )}>
                         Page {pageNum}
                     </span>

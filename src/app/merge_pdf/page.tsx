@@ -54,12 +54,12 @@ export default function MergePDF() {
             description="Combine PDFs in the order you want with the easiest PDF merger available."
         >
             {downloadUrl ? (
-                <div className="text-center bg-white p-10 rounded-2xl shadow-xl animate-in fade-in zoom-in duration-300 max-w-lg w-full mx-auto">
+                <div className="text-center bg-white dark:bg-slate-900 p-10 rounded-2xl shadow-xl animate-in fade-in zoom-in duration-300 max-w-lg w-full mx-auto">
                     <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
                         <ArrowRight size={40} />
                     </div>
-                    <h2 className="text-3xl font-bold text-gray-800 mb-2">PDFs Merged!</h2>
-                    <p className="text-gray-600 mb-8 text-lg">Your merged PDF is ready to download.</p>
+                    <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">PDFs Merged!</h2>
+                    <p className="text-gray-600 dark:text-gray-300 mb-8 text-lg">Your merged PDF is ready to download.</p>
 
                     <div className="flex flex-col gap-4">
                         <a
@@ -75,7 +75,7 @@ export default function MergePDF() {
                                 setFiles([]);
                                 setDownloadUrl(null);
                             }}
-                            className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-4 rounded-xl font-medium transition-colors border border-gray-200"
+                            className="bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200 px-6 py-4 rounded-xl font-medium transition-colors border border-gray-200 dark:border-slate-700"
                         >
                             Merge More Files
                         </button>
@@ -91,29 +91,29 @@ export default function MergePDF() {
             ) : (
                 <div className="w-full flex flex-col items-center gap-8">
                     {/* Sticky Toolbar */}
-                    <div className="w-full bg-white p-4 rounded-xl shadow-md border border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6 sticky top-20 z-40 transition-shadow">
+                    <div className="w-full bg-white dark:bg-slate-900 p-4 rounded-xl shadow-md border border-gray-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6 sticky top-20 z-40 transition-shadow">
                         <div className="flex items-center gap-4 w-full md:w-auto">
-                            <div className="bg-red-50 p-3 rounded-full text-[#E5322D]">
+                            <div className="bg-red-50 dark:bg-red-900/20 p-3 rounded-full text-[#E5322D]">
                                 <FileText size={24} />
                             </div>
                             <div className="flex flex-col">
-                                <h3 className="font-bold text-gray-900 leading-tight">Merge Order</h3>
-                                <p className="text-xs text-gray-500">Drag to reorder files</p>
+                                <h3 className="font-bold text-gray-900 dark:text-white leading-tight">Merge Order</h3>
+                                <p className="text-xs text-gray-500 dark:text-gray-400">Drag to reorder files</p>
                             </div>
                         </div>
 
                         <div className="flex items-center gap-3 w-full md:w-auto justify-end">
-                            <span className="text-sm font-semibold text-gray-700 whitespace-nowrap bg-gray-100 px-3 py-1 rounded-full">
+                            <span className="text-sm font-semibold text-gray-700 dark:text-gray-300 whitespace-nowrap bg-gray-100 dark:bg-slate-800 px-3 py-1 rounded-full">
                                 {files.length} files selected
                             </span>
                             <div className="scale-90 origin-right">
-                                <Dropzone onDrop={handleDrop} className="!w-auto !h-auto !bg-gray-50 hover:!bg-white !border-2 !border-dashed !border-gray-200 hover:!border-[#E5322D] !text-gray-600 hover:!text-[#E5322D] !px-8 !py-2 !rounded-lg !shadow-none transition-colors !min-h-0" />
+                                <Dropzone onDrop={handleDrop} className="!w-auto !h-auto !bg-gray-50 hover:!bg-white dark:!bg-slate-800 dark:hover:!bg-slate-700 !border-2 !border-dashed !border-gray-200 dark:!border-slate-700 hover:!border-[#E5322D] dark:hover:!border-[#E5322D] !text-gray-600 hover:!text-[#E5322D] dark:!text-gray-400 dark:hover:!text-[#E5322D] !px-8 !py-2 !rounded-lg !shadow-none transition-colors !min-h-0" />
                             </div>
                         </div>
                     </div>
 
                     {/* Grid Files */}
-                    <div className="w-full bg-white rounded-2xl shadow-xl p-8 min-h-[500px] border border-gray-100 mb-20">
+                    <div className="w-full bg-white dark:bg-slate-900 rounded-2xl shadow-xl p-8 min-h-[500px] border border-gray-100 dark:border-slate-800 mb-20">
                         <Reorder.Group
                             axis="y"
                             values={files}
@@ -133,23 +133,23 @@ export default function MergePDF() {
                                         whileDrag={{ scale: 1.1, cursor: 'grabbing', zIndex: 50 }}
                                     >
                                         <div className="flex flex-col items-center transition-all duration-200">
-                                            <div className="relative rounded-lg overflow-hidden border-2 border-gray-100 shadow-sm transition-all duration-200 w-full aspect-[1/1.4] bg-gray-100 flex items-center justify-center hover:shadow-md hover:border-gray-300">
+                                            <div className="relative rounded-lg overflow-hidden border-2 border-gray-100 dark:border-slate-700 shadow-sm transition-all duration-200 w-full aspect-[1/1.4] bg-gray-100 dark:bg-slate-800 flex items-center justify-center hover:shadow-md hover:border-gray-300 dark:hover:border-slate-500">
                                                 <PDFCoverThumbnail file={file} className="w-full h-full object-contain" />
 
                                                 {/* Remove Button */}
                                                 <button
                                                     onClick={(e) => { e.stopPropagation(); removeFile(index); }}
-                                                    className="absolute top-2 right-2 bg-white text-gray-400 border border-gray-200 rounded-full p-1.5 shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-[#E5322D] hover:text-white hover:scale-110 z-20"
+                                                    className="absolute top-2 right-2 bg-white dark:bg-slate-700 text-gray-400 dark:text-gray-300 border border-gray-200 dark:border-slate-600 rounded-full p-1.5 shadow-sm opacity-0 group-hover:opacity-100 transition-all hover:bg-[#E5322D] hover:text-white hover:scale-110 z-20"
                                                 >
                                                     <X size={14} strokeWidth={2.5} />
                                                 </button>
 
                                                 {/* Index Badge */}
-                                                <div className="absolute top-2 left-2 bg-gray-900/80 text-white text-[10px] font-bold w-6 h-6 flex items-center justify-center rounded-full backdrop-blur-sm z-10">
+                                                <div className="absolute top-2 left-2 bg-gray-900/80 dark:bg-black/80 text-white text-[10px] font-bold w-6 h-6 flex items-center justify-center rounded-full backdrop-blur-sm z-10">
                                                     {index + 1}
                                                 </div>
                                             </div>
-                                            <p className="mt-2 text-sm font-medium text-gray-600 truncate w-full text-center px-1">
+                                            <p className="mt-2 text-sm font-medium text-gray-600 dark:text-gray-400 truncate w-full text-center px-1">
                                                 {file.name}
                                             </p>
                                         </div>

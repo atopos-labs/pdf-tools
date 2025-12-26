@@ -17,7 +17,7 @@ export default function ToolCard({ title, description, href, icon: Icon, color =
         <Link
             href={href}
             className={clsx(
-                "bg-white p-6 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#E5322D] flex flex-col group h-full relative overflow-hidden transform hover:-translate-y-1 hover:scale-[1.02]",
+                "bg-white dark:bg-slate-900 p-6 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[#E5322D] dark:border-slate-800 dark:hover:border-[#E5322D] flex flex-col group h-full relative overflow-hidden transform hover:-translate-y-1 hover:scale-[1.02]",
                 className
             )}
         >
@@ -30,16 +30,16 @@ export default function ToolCard({ title, description, href, icon: Icon, color =
             )}
 
             <div className="flex items-start mb-6">
-                <div className="p-4 rounded-2xl bg-gray-50 group-hover:bg-[#E5322D]/10 transition-colors duration-300 border border-gray-100 group-hover:border-[#E5322D]/20">
-                    <Icon size={36} className="text-gray-700 group-hover:text-[#E5322D] transition-colors" />
+                <div className="p-4 rounded-2xl bg-gray-50 dark:bg-slate-800 group-hover:bg-[#E5322D]/10 transition-colors duration-300 border border-gray-100 dark:border-slate-700 group-hover:border-[#E5322D]/20">
+                    <Icon size={36} className="text-gray-700 dark:text-gray-200 group-hover:text-[#E5322D] transition-colors" />
                 </div>
             </div>
 
-            <h3 className="text-2xl font-black text-gray-800 mb-3 group-hover:text-[#E5322D] transition-colors tracking-tight">
+            <h3 className="text-2xl font-black text-gray-800 dark:text-gray-100 mb-3 group-hover:text-[#E5322D] transition-colors tracking-tight">
                 {title}
             </h3>
 
-            <p className="text-gray-500 text-sm leading-relaxed font-medium">
+            <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed font-medium">
                 {description}
             </p>
 

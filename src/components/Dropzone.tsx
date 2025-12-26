@@ -29,8 +29,8 @@ export default function Dropzone({ onDrop, accept = { 'application/pdf': ['.pdf'
         <div
             {...getRootProps()}
             className={clsx(
-                "flex flex-col items-center justify-center w-full h-80 border-2 border-dashed rounded-xl cursor-pointer transition-colors duration-200 bg-white/60",
-                isDragActive ? "border-[#E5322D] bg-red-50" : "border-gray-300 hover:border-[#E5322D] hover:bg-white",
+                "flex flex-col items-center justify-center w-full h-80 border-2 border-dashed rounded-xl cursor-pointer transition-colors duration-200 bg-white/60 dark:bg-slate-800/50",
+                isDragActive ? "border-[#E5322D] bg-red-50 dark:bg-red-900/10" : "border-gray-300 dark:border-slate-700 hover:border-[#E5322D] hover:bg-white dark:hover:bg-slate-800",
                 className
             )}
         >
@@ -39,7 +39,7 @@ export default function Dropzone({ onDrop, accept = { 'application/pdf': ['.pdf'
                 <Upload size={40} strokeWidth={2.5} />
                 {/* Or we could use the specific icon SVG from ilovepdf if we wanted absolute clone, but lucide is good */}
             </div>
-            <p className="text-xl sm:text-2xl font-medium text-gray-700 mb-2">
+            <p className="text-xl sm:text-2xl font-medium text-gray-700 dark:text-gray-200 mb-2">
                 {isDragActive ? "Drop PDF files here" : "Select PDF files"}
             </p>
             <p className="text-gray-500 text-sm mb-6">
