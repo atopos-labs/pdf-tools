@@ -26,9 +26,14 @@ export default function Navbar() {
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#E5322D] rounded-full rotate-12 group-hover:rotate-0 transition-transform duration-300 flex items-center justify-center shadow-lg border-2 border-white dark:border-slate-700">
                 <UtensilsCrossed className="text-white w-5 h-5 sm:w-6 sm:h-6" />
               </div>
-              <span className="font-black text-xl sm:text-2xl tracking-tight text-gray-800 dark:text-gray-100 group-hover:text-[#E5322D] transition-colors">
-                I EAT PDF
-              </span>
+              <div className="flex flex-col">
+                <span className="font-black text-xl sm:text-2xl tracking-tight text-gray-800 dark:text-gray-100 group-hover:text-[#E5322D] transition-colors leading-none">
+                  I EAT PDF
+                </span>
+                <span className="text-[10px] sm:text-xs font-bold text-gray-500 dark:text-gray-400 group-hover:text-red-400 transition-colors leading-tight">
+                  All-in-One PDF Tools for Free
+                </span>
+              </div>
             </Link>
           </div>
 

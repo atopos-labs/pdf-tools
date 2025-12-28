@@ -18,7 +18,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "I EAT PDF - The hungriest PDF tools on the web",
+  title: "I EAT PDF - The tastiest PDF tools on the web",
   description: "Feed your documents to I EAT PDF. We gobble up your merging, splitting, and compressing tasks. 100% Free and fully client-side - we don't save leftovers!",
 };
 
