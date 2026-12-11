@@ -113,7 +113,7 @@ export const tools = [
         icon: FileText,
         href: '/word_to_pdf',
         color: '#4A90E2',
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'powerpoint_to_pdf',
@@ -122,7 +122,7 @@ export const tools = [
         icon: FileText,
         href: '/powerpoint_to_pdf',
         color: '#D04423',
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'excel_to_pdf',
@@ -131,7 +131,7 @@ export const tools = [
         icon: FileText,
         href: '/excel_to_pdf',
         color: '#1D6F42',
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'edit_pdf',

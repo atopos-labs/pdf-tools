@@ -21,6 +21,17 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 Install Poppler's `pdfimages` executable on the app server and set `POPPLER_PDFIMAGES_PATH` to its path in `.env.local`.
 Restart the app. PDF to JPG then offers embedded image extraction alongside browser-local page rendering.
 
+### Office to PDF
+
+Run the LibreOffice variant of Gotenberg on your own server. For local development:
+
+```bash
+docker run --rm -p 127.0.0.1:3001:3000 gotenberg/gotenberg:9-libreoffice
+```
+
+Set `GOTENBERG_URL=http://127.0.0.1:3001` in `.env.local` and restart the app.
+The Word, Excel, and PowerPoint tools accept both legacy and current formats.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

@@ -1,5 +1,5 @@
-import WorkInProgress from '@/components/WorkInProgress';
+import OfficeToPdf from '@/components/OfficeToPdf';
 
 export default function Page() {
-    return <WorkInProgress title="Excel to PDF" />;
+    return <OfficeToPdf kind="excel" />;
 }
