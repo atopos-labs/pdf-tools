@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { PDFDocument } from 'pdf-lib';
+import { useEffect, useState } from 'react';
+import { processPdf } from '@/lib/qpdf';
 import ToolLayout from '@/components/ToolLayout';
 import Dropzone from '@/components/Dropzone';
 import { Loader2, Unlock, AlertCircle, CheckCircle, Lock } from 'lucide-react';
@@ -13,6 +13,10 @@ export default function UnlockPdf() {
     const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
+    useEffect(() => {
+        if (downloadUrl) return () => URL.revokeObjectURL(downloadUrl);
+    }, [downloadUrl]);
+
     const handleDrop = (acceptedFiles: File[]) => {
         if (acceptedFiles.length > 0) {
             setFile(acceptedFiles[0]);
@@ -23,7 +27,7 @@ export default function UnlockPdf() {
     };
 
     const handleUnlock = async () => {
-        if (!file) return;
+        if (!file || isProcessing) return;
         if (!password) {
             setError('Please enter the password.');
             return;
@@ -33,27 +37,11 @@ export default function UnlockPdf() {
         setError(null);
 
         try {
-            const arrayBuffer = await file.arrayBuffer();
-
-            // Attempt to load with password
-            // If password is wrong, this will throw
-            const pdfDoc = await PDFDocument.load(arrayBuffer, { password } as any);
-
-            // Save without encryption
-            const pdfBytes = await pdfDoc.save();
-            const blob = new Blob([pdfBytes as any], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-
-            setDownloadUrl(url);
-
-        } catch (err: any) {
-            console.error('Error unlocking PDF:', err);
-            // pdf-lib usually throws "Incorrect password" or similar
-            if (err.message && err.message.toLowerCase().includes('password')) {
-                setError('Incorrect password. Please try again.');
-            } else {
-                setError('Failed to unlock PDF. The file might be corrupted or the password is incorrect.');
-            }
+            const output = await processPdf(file, { kind: 'unlock', password });
+            setDownloadUrl(URL.createObjectURL(output));
+            setPassword('');
+        } catch (error) {
+            setError(error instanceof Error ? error.message : 'Failed to unlock PDF.');
         } finally {
             setIsProcessing(false);
         }

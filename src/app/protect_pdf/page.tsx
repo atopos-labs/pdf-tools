@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
-import { PDFDocument, StandardFonts } from 'pdf-lib';
+import { useEffect, useState } from 'react';
+import { processPdf } from '@/lib/qpdf';
 import ToolLayout from '@/components/ToolLayout';
 import Dropzone from '@/components/Dropzone';
-import { Loader2, Lock, AlertCircle, CheckCircle, ShieldCheck } from 'lucide-react';
+import { Loader2, Lock, AlertCircle, ShieldCheck } from 'lucide-react';
 
 export default function ProtectPdf() {
     const [file, setFile] = useState<File | null>(null);
@@ -13,6 +13,10 @@ export default function ProtectPdf() {
     const [isProcessing, setIsProcessing] = useState(false);
     const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (downloadUrl) return () => URL.revokeObjectURL(downloadUrl);
+    }, [downloadUrl]);
 
     const handleDrop = (acceptedFiles: File[]) => {
         if (acceptedFiles.length > 0) {
@@ -25,7 +29,7 @@ export default function ProtectPdf() {
     };
 
     const handleProtect = async () => {
-        if (!file) return;
+        if (!file || isProcessing) return;
         if (!password) {
             setError('Please enter a password.');
             return;
@@ -39,34 +43,12 @@ export default function ProtectPdf() {
         setError(null);
 
         try {
-            const arrayBuffer = await file.arrayBuffer();
-            const pdfDoc = await PDFDocument.load(arrayBuffer);
-
-            // Encrypt the document
-            // Standard 128-bit encryption
-            (pdfDoc as any).encrypt({
-                userPassword: password,
-                ownerPassword: password, // Simple mode: same password for both
-                permissions: {
-                    printing: 'highResolution',
-                    modifying: false,
-                    copying: false,
-                    annotating: false,
-                    fillingForms: false,
-                    contentAccessibility: false,
-                    documentAssembly: false,
-                },
-            } as any);
-
-            const pdfBytes = await pdfDoc.save();
-            const blob = new Blob([pdfBytes as any], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-
-            setDownloadUrl(url);
-
-        } catch (err) {
-            console.error('Error protecting PDF:', err);
-            setError('Failed to protect PDF. The file might be corrupted.');
+            const output = await processPdf(file, { kind: 'protect', password });
+            setDownloadUrl(URL.createObjectURL(output));
+            setPassword('');
+            setConfirmPassword('');
+        } catch (error) {
+            setError(error instanceof Error ? error.message : 'Failed to protect PDF.');
         } finally {
             setIsProcessing(false);
         }
