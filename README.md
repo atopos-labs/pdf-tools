@@ -16,6 +16,11 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+### Embedded image extraction
+
+Install Poppler's `pdfimages` executable on the app server and set `POPPLER_PDFIMAGES_PATH` to its path in `.env.local`.
+Restart the app. PDF to JPG then offers embedded image extraction alongside browser-local page rendering.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

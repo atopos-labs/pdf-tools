@@ -1,15 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ToolLayout from '@/components/ToolLayout';
 import Dropzone from '@/components/Dropzone';
 import { Loader2, Download, ArrowRight, Image as ImageIcon, Archive } from 'lucide-react';
 import JSZip from 'jszip';
 
-// PDF Rendering type helper
-type RenderTask = {
-    promise: Promise<void>;
-};
+function encodeJpeg(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
+    return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error('Could not encode the page as JPEG.'));
+        }, 'image/jpeg', quality);
+    });
+}
 
 export default function PdfToJpg() {
     const [file, setFile] = useState<File | null>(null);
@@ -17,6 +21,22 @@ export default function PdfToJpg() {
     const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
     const [progress, setProgress] = useState(0);
     const [singleImage, setSingleImage] = useState<boolean>(false); // If single page PDF
+    const [canExtractImages, setCanExtractImages] = useState(false);
+    const [extractImages, setExtractImages] = useState(false);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        const controller = new AbortController();
+        fetch('/api/extract-images', { signal: controller.signal })
+            .then(response => response.ok ? response.json() : null)
+            .then(result => { if (result?.available) setCanExtractImages(true); })
+            .catch(() => {});
+        return () => controller.abort();
+    }, []);
+
+    useEffect(() => {
+        if (downloadUrl) return () => URL.revokeObjectURL(downloadUrl);
+    }, [downloadUrl]);
 
     const handleDrop = (acceptedFiles: File[]) => {
         if (acceptedFiles.length > 0) {
@@ -24,16 +44,30 @@ export default function PdfToJpg() {
             setDownloadUrl(null);
             setProgress(0);
             setSingleImage(false);
+            setError('');
         }
     };
 
     const handleConvert = async () => {
-        if (!file) return;
+        if (!file || isProcessing) return;
 
         setIsProcessing(true);
         setProgress(0);
+        setError('');
 
         try {
+            if (extractImages) {
+                const response = await fetch('/api/extract-images?name=' + encodeURIComponent(file.name), {
+                    method: 'POST',
+                    body: file,
+                });
+                if (!response.ok) throw new Error((await response.json()).error ?? 'Image extraction failed.');
+                setDownloadUrl(URL.createObjectURL(await response.blob()));
+                setSingleImage(false);
+                setProgress(100);
+                return;
+            }
+
             // Dynamic import
             const pdfjsLib = await import('pdfjs-dist');
             if (typeof window !== 'undefined' && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
@@ -60,11 +94,12 @@ export default function PdfToJpg() {
                 if (!context) throw new Error('Canvas context failed');
 
                 await page.render({
+                    canvas,
                     canvasContext: context,
-                    viewport: viewport
-                } as any).promise;
+                    viewport,
+                }).promise;
 
-                const blob = await new Promise<Blob>((resolve) => canvas.toBlob(b => resolve(b!), 'image/jpeg', 0.95));
+                const blob = await encodeJpeg(canvas, 0.95);
                 const url = URL.createObjectURL(blob);
 
                 setDownloadUrl(url);
@@ -85,15 +120,16 @@ export default function PdfToJpg() {
                     canvas.height = viewport.height;
                     const context = canvas.getContext('2d');
 
-                    if (!context) continue; // Skip failed pages?
+                    if (!context) throw new Error('Canvas context failed.');
 
                     await page.render({
+                        canvas,
                         canvasContext: context,
-                        viewport: viewport
-                    } as any).promise;
+                        viewport,
+                    }).promise;
 
                     // Convert to blob
-                    const blob = await new Promise<Blob>((resolve) => canvas.toBlob(b => resolve(b!), 'image/jpeg', 0.9));
+                    const blob = await encodeJpeg(canvas, 0.9);
 
                     // Add to zip
                     const fileName = `${file.name.replace('.pdf', '')}_page_${i}.jpg`;
@@ -111,8 +147,7 @@ export default function PdfToJpg() {
             }
 
         } catch (error) {
-            console.error('Error converting PDF to JPG:', error);
-            alert('Failed to convert PDF.');
+            setError(extractImages && error instanceof Error ? error.message : 'Failed to convert PDF.');
         } finally {
             setIsProcessing(false);
         }
@@ -166,15 +201,28 @@ export default function PdfToJpg() {
                             </div>
                         </div>
 
+                        {canExtractImages && (
+                            <label className="mb-4 block text-sm text-gray-800">
+                                Output
+                                <select value={extractImages ? 'embedded' : 'pages'} disabled={isProcessing}
+                                    onChange={event => setExtractImages(event.target.value === 'embedded')}
+                                    className="mt-1 block w-full rounded-lg border bg-white px-3 py-2">
+                                    <option value="pages">Render pages as JPG</option>
+                                    <option value="embedded">Extract embedded images (ZIP)</option>
+                                </select>
+                            </label>
+                        )}
+                        {extractImages && <p className="mb-4 text-sm text-gray-600">This option uploads the PDF to this server for processing.</p>}
+                        {error && <p role="alert" className="mb-4 text-sm text-red-700">{error}</p>}
                         <button
                             onClick={handleConvert}
                             disabled={isProcessing}
                             className="w-full bg-[#E5322D] hover:bg-[#d42c27] text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-red-900/20 transition-all hover:-translate-y-1 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                             {isProcessing ? (
-                                <><Loader2 className="animate-spin" /> Converting {progress}%...</>
+                                <><Loader2 className="animate-spin" /> {extractImages ? 'Extracting…' : 'Converting ' + progress + '%…'}</>
                             ) : (
-                                <>Convert to JPG <ArrowRight size={20} strokeWidth={3} /></>
+                                <>{extractImages ? 'Extract images' : 'Convert to JPG'} <ArrowRight size={20} strokeWidth={3} /></>
                             )}
                         </button>
                     </div>

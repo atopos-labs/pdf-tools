@@ -158,7 +158,7 @@ export const tools = [
         icon: Stamp,
         href: '/watermark',
         color: '#E5322D',
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'rotate_pdf',
@@ -167,6 +167,6 @@ export const tools = [
         icon: RotateCw,
         href: '/rotate_pdf',
         color: '#E5322D',
-        status: 'coming_soon'
+        status: 'active'
     }
 ];

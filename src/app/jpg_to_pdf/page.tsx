@@ -11,6 +11,8 @@ export default function JpgToPdf() {
     const [files, setFiles] = useState<File[]>([]);
     const [isProcessing, setIsProcessing] = useState(false);
     const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+    const [orientation, setOrientation] = useState('image');
+    const [margin, setMargin] = useState(0);
 
     const handleDrop = (acceptedFiles: File[]) => {
         setFiles((prev) => [...prev, ...acceptedFiles]);
@@ -21,7 +23,7 @@ export default function JpgToPdf() {
     };
 
     const handleConvert = async () => {
-        if (files.length === 0) return;
+        if (files.length === 0 || isProcessing) return;
 
         setIsProcessing(true);
         try {
@@ -29,33 +31,22 @@ export default function JpgToPdf() {
 
             for (const file of files) {
                 const arrayBuffer = await file.arrayBuffer();
-                let image;
-
-                // Check mime type to use correct embedding
-                if (file.type === 'image/jpeg' || file.type === 'image/jpg') {
-                    image = await pdfDoc.embedJpg(arrayBuffer);
-                } else if (file.type === 'image/png') {
-                    image = await pdfDoc.embedPng(arrayBuffer);
-                } else {
-                    // Try JPG fallback for others logic or skip
-                    try {
-                        image = await pdfDoc.embedJpg(arrayBuffer);
-                    } catch {
-                        continue; // Skip unsupported
-                    }
-                }
-
-                const page = pdfDoc.addPage([image.width, image.height]);
+                const image = file.type === 'image/png' || /\.png$/i.test(file.name)
+                    ? await pdfDoc.embedPng(arrayBuffer) : await pdfDoc.embedJpg(arrayBuffer);
+                const [pageWidth, pageHeight] = orientation === 'image'
+                    ? [image.width + margin * 2, image.height + margin * 2]
+                    : orientation === 'landscape' ? [841.89, 595.28] : [595.28, 841.89];
+                const scaled = image.scaleToFit(pageWidth - margin * 2, pageHeight - margin * 2);
+                const page = pdfDoc.addPage([pageWidth, pageHeight]);
                 page.drawImage(image, {
-                    x: 0,
-                    y: 0,
-                    width: image.width,
-                    height: image.height,
+                    x: (pageWidth - scaled.width) / 2,
+                    y: (pageHeight - scaled.height) / 2,
+                    ...scaled,
                 });
             }
 
             const pdfBytes = await pdfDoc.save();
-            const blob = new Blob([pdfBytes as any], { type: 'application/pdf' });
+            const blob = new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
             const url = URL.createObjectURL(blob);
             setDownloadUrl(url);
         } catch (error) {
@@ -158,6 +149,23 @@ export default function JpgToPdf() {
                         </Reorder.Group>
                     </div>
 
+                    <div className="mb-6 flex flex-wrap gap-4 rounded-2xl bg-white p-4 text-gray-900 shadow dark:bg-slate-900 dark:text-white">
+                        <label>Page orientation
+                            <select value={orientation} onChange={event => setOrientation(event.target.value)} disabled={isProcessing}
+                                className="ml-2 rounded-md border bg-transparent px-2 py-1 dark:bg-slate-800">
+                                <option value="image">Match image</option>
+                                <option value="portrait">A4 portrait</option>
+                                <option value="landscape">A4 landscape</option>
+                            </select>
+                        </label>
+                        <label>Margins
+                            <select value={margin} onChange={event => setMargin(Number(event.target.value))} disabled={isProcessing}
+                                className="ml-2 rounded-md border bg-transparent px-2 py-1 dark:bg-slate-800">
+                                <option value={0}>None</option><option value={12}>12 pt</option>
+                                <option value={24}>24 pt</option><option value={36}>36 pt</option>
+                            </select>
+                        </label>
+                    </div>
                     <button
                         onClick={handleConvert}
                         disabled={isProcessing}
