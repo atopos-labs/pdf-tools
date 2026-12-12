@@ -32,6 +32,13 @@ docker run --rm -p 127.0.0.1:3001:3000 gotenberg/gotenberg:9-libreoffice
 Set `GOTENBERG_URL=http://127.0.0.1:3001` in `.env.local` and restart the app.
 The Word, Excel, and PowerPoint tools accept both legacy and current formats.
 
+### DocuSign signature requests
+
+Create a DocuSign confidential authorization-code integration and register `<app URL>/api/docusign` as its redirect URI.
+Set `DOCUSIGN_APP_URL`, `DOCUSIGN_CLIENT_ID`, and `DOCUSIGN_CLIENT_SECRET` in `.env.local`.
+Set `DOCUSIGN_SESSION_SECRET` to a random 32-byte base64url value and set `DOCUSIGN_ENVIRONMENT=production` for live accounts.
+The default environment is the DocuSign developer sandbox. Senders connect their own accounts and send from the DocuSign draft editor.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

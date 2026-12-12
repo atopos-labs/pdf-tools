@@ -140,7 +140,7 @@ export const tools = [
         icon: Type,
         href: '/edit_pdf',
         color: '#E5322D',
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'sign_pdf',
@@ -149,7 +149,7 @@ export const tools = [
         icon: FileCheck,
         href: '/sign_pdf',
         color: '#E5322D',
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'watermark',

@@ -1,5 +1,5 @@
-import WorkInProgress from '@/components/WorkInProgress';
+import PdfEditorWorkspace from '@/components/PdfEditorWorkspace';
 
-export default function Page() {
-    return <WorkInProgress title="Edit PDF" />;
+export default function EditPdf() {
+    return <PdfEditorWorkspace />;
 }
