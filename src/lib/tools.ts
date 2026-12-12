@@ -44,7 +44,7 @@ export const tools = [
     {
         id: 'pdf_to_word',
         title: 'PDF to Word',
-        description: 'Easily convert your PDF files into easy to edit DOC and DOCX documents.',
+        description: 'Export text in your browser or convert the document with server-side layout recovery.',
         icon: FileText,
         href: '/pdf_to_word',
         color: '#4A90E2', // Blue for Word
@@ -87,24 +87,23 @@ export const tools = [
         status: 'active'
     },
 
-    // --- Coming Soon Tools ---
     {
         id: 'pdf_to_powerpoint',
-        title: 'PDF to Powerpoint',
-        description: 'Turn your PDF files into easy to edit PPT and PPTX slideshows.',
+        title: 'PDF to PowerPoint',
+        description: 'Convert your PDF to an editable PowerPoint presentation on the server.',
         icon: FileText,
         href: '/pdf_to_powerpoint',
         color: '#D04423', // Orange for PPT
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'pdf_to_excel',
         title: 'PDF to Excel',
-        description: 'Pull data straight from PDFs into Excel spreadsheets in a few short seconds.',
+        description: 'Convert your PDF to an editable Excel workbook on the server.',
         icon: FileText,
         href: '/pdf_to_excel',
         color: '#1D6F42', // Green for Excel
-        status: 'coming_soon'
+        status: 'active'
     },
     {
         id: 'word_to_pdf',

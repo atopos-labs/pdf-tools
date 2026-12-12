@@ -23,7 +23,7 @@ Restart the app. PDF to JPG then offers embedded image extraction alongside brow
 
 ### Office to PDF
 
-Run the LibreOffice variant of Gotenberg on your own server. For local development:
+Run the LibreOffice variant of Gotenberg on your own server. For local development, start it on port 3001.
 
 ```bash
 docker run --rm -p 127.0.0.1:3001:3000 gotenberg/gotenberg:9-libreoffice
@@ -38,6 +38,16 @@ Create a DocuSign confidential authorization-code integration and register `<app
 Set `DOCUSIGN_APP_URL`, `DOCUSIGN_CLIENT_ID`, and `DOCUSIGN_CLIENT_SECRET` in `.env.local`.
 Set `DOCUSIGN_SESSION_SECRET` to a random 32-byte base64url value and set `DOCUSIGN_ENVIRONMENT=production` for live accounts.
 The default environment is the DocuSign developer sandbox. Senders connect their own accounts and send from the DocuSign draft editor.
+
+### PDF to Word, Excel, or PowerPoint
+
+Install Apryse DocPub and its matching Structured Output module on the app server.
+Set `APRYSE_DOCPUB_PATH` to the executable and `APRYSE_LICENSE_KEY` to a key with Structured Output enabled.
+The server routes offer DOCX, XLSX, and PPTX downloads.
+
+Set `OCRMYPDF_PATH` to an OCRmyPDF executable to enable OCR on scanned pages.
+Set `SOFFICE_PATH` to LibreOffice's `soffice` executable (`soffice.com` on Windows) to enable legacy DOC and PPT downloads.
+PDF to Word also has a text-only browser mode that works without these services.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

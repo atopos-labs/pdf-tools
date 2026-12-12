@@ -5,8 +5,30 @@ import ToolLayout from '@/components/ToolLayout';
 import Dropzone from '@/components/Dropzone';
 import { Loader2, Download, ArrowRight, FileText, AlertTriangle } from 'lucide-react';
 import { Document, Packer, Paragraph, TextRun } from 'docx';
+import PdfToOffice from '@/components/PdfToOffice';
 
 export default function PdfToWord() {
+    const [serverConversion, setServerConversion] = useState(false);
+
+    return (
+        <>
+            <div className="flex flex-wrap justify-center gap-3 px-4 pt-6">
+                <button type="button" aria-pressed={!serverConversion} onClick={() => setServerConversion(false)}
+                    className="rounded-xl border px-4 py-2 aria-pressed:bg-[#E5322D] aria-pressed:text-white">
+                    Browser text export
+                </button>
+                <button type="button" aria-pressed={serverConversion} onClick={() => setServerConversion(true)}
+                    className="rounded-xl border px-4 py-2 aria-pressed:bg-[#E5322D] aria-pressed:text-white">
+                    Server conversion
+                </button>
+            </div>
+            <div hidden={serverConversion}><PdfToWordText /></div>
+            {serverConversion && <PdfToOffice format="docx" />}
+        </>
+    );
+}
+
+function PdfToWordText() {
     const [file, setFile] = useState<File | null>(null);
     const [isProcessing, setIsProcessing] = useState(false);
     const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
@@ -45,20 +67,16 @@ export default function PdfToWord() {
 
                 // 1. Sort items by Y (descending) then X (ascending)
                 // This fixes the "drawing order" vs "reading order" issue
-                const items = textContent.items.map((item: any) => {
-                    return {
-                        str: item.str,
-                        x: item.transform[4], // transform[4] is X
-                        y: item.transform[5], // transform[5] is Y
-                        h: item.height,
-                        w: item.width,
-                        fontName: item.fontName,
-                        fontSize: Math.abs(item.transform[0]) // Approximate font size
-                    };
-                });
+                const items = textContent.items.filter(item => 'str' in item).map(item => ({
+                    str: item.str,
+                    x: item.transform[4],
+                    y: item.transform[5],
+                    fontName: item.fontName,
+                    fontSize: Math.abs(item.transform[0]),
+                }));
 
                 // Sort by Y position (top to bottom), then X (left to right)
-                items.sort((a: any, b: any) => {
+                items.sort((a, b) => {
                     // Y tolerance of 5 units to group into lines
                     if (Math.abs(a.y - b.y) > 5) {
                         return b.y - a.y; // Higher Y is higher on page (usually)
@@ -71,7 +89,7 @@ export default function PdfToWord() {
                 let currentY = -1;
                 let currentLineRuns: TextRun[] = [];
 
-                items.forEach((item: any) => {
+                items.forEach(item => {
                     // Check if new line
                     if (currentY === -1 || Math.abs(item.y - currentY) > 5) { // 5 unit tolerance
                         // Push previous line
@@ -118,6 +136,11 @@ export default function PdfToWord() {
 
                 // Add page break if not last page? docx handles paging naturally usually, 
                 // but we could enforce it. For now, let's just let it flow.
+            }
+
+            if (!paragraphs.length) {
+                alert('This PDF has no selectable text. Use server conversion with OCR for scans.');
+                return;
             }
 
             // Create Document

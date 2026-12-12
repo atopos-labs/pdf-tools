@@ -1,5 +1,5 @@
-import WorkInProgress from '@/components/WorkInProgress';
+import PdfToOffice from '@/components/PdfToOffice';
 
 export default function Page() {
-    return <WorkInProgress title="PDF to PowerPoint" />;
+    return <PdfToOffice format="pptx" />;
 }
