@@ -1,7 +1,18 @@
 import { tools } from '@/lib/tools';
 import ToolCard from '@/components/ToolCard';
+import { gotenbergUrl } from '@/lib/server/gotenberg';
+
+export const dynamic = 'force-dynamic';
 
 export default function Home() {
+  const needsSetup = new Set<string>();
+  if (!gotenbergUrl('health')) {
+    ['word_to_pdf', 'excel_to_pdf', 'powerpoint_to_pdf', 'pdf_archive'].forEach(id => needsSetup.add(id));
+  }
+  if (!process.env.APRYSE_DOCPUB_PATH || !process.env.APRYSE_LICENSE_KEY) {
+    needsSetup.add('pdf_to_excel');
+    needsSetup.add('pdf_to_powerpoint');
+  }
   return (
     <div className="flex flex-col items-center">
       {/* Hero Section */}
@@ -37,8 +48,7 @@ export default function Home() {
               icon={tool.icon}
               href={tool.href}
               color={tool.color}
-              // @ts-ignore
-              status={tool.status}
+              status={needsSetup.has(tool.id) ? 'setup_required' : tool.status}
             />
           ))}
         </div>

@@ -31,6 +31,12 @@ docker run --rm -p 127.0.0.1:3001:3000 gotenberg/gotenberg:9-libreoffice
 
 Set `GOTENBERG_URL=http://127.0.0.1:3001` in `.env.local` and restart the app.
 The Word, Excel, and PowerPoint tools accept both legacy and current formats.
+The PDF/A tool also uses this Gotenberg 9 service to convert and validate archival PDFs.
+
+### Searchable PDFs
+
+The Searchable PDF tool runs English OCR in the browser and preserves the existing page content.
+Start the app with `npm run dev` or build with `npm run build` to prepare the locally served OCR assets.
 
 ### DocuSign signature requests
 

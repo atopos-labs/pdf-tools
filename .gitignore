@@ -17,6 +17,7 @@
 /.next/
 /out/
 /public/qpdf/
+/public/ocr/
 
 # production
 /build

@@ -13,6 +13,114 @@ import {
 } from 'lucide-react';
 
 export const tools = [
+    {
+        id: 'organize_pages',
+        title: 'Organize Pages',
+        description: 'Reorder, duplicate, insert, delete, or individually rotate pages.',
+        icon: Files,
+        href: '/organize_pages',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'searchable_pdf',
+        title: 'Searchable PDF',
+        description: 'Add an English OCR text layer to scans or export plain text.',
+        icon: FileText,
+        href: '/searchable_pdf',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'target_compression',
+        title: 'Target-Size Compression',
+        description: 'Compress toward an upload limit and preview the result.',
+        icon: Minimize2,
+        href: '/target_compression',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'redact_pdf',
+        title: 'Redact & Sanitize',
+        description: 'Apply redactions and export a copy with its metadata removed.',
+        icon: Lock,
+        href: '/redact_pdf',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'crop_resize_pdf',
+        title: 'Crop & Resize PDF',
+        description: 'Trim page margins or scale pages and their content.',
+        icon: Scissors,
+        href: '/crop_resize_pdf',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'page_numbers',
+        title: 'Page Numbers, Headers & Footers',
+        description: 'Add running page numbers, headers, and footers.',
+        icon: Type,
+        href: '/page_numbers',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'batch_pdf',
+        title: 'Batch Process PDFs',
+        description: 'Compress, watermark, or password-protect files in one ZIP.',
+        icon: Files,
+        href: '/batch_pdf',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'compare_pdfs',
+        title: 'Compare PDFs',
+        description: 'Review visual and text differences page by page.',
+        icon: Files,
+        href: '/compare_pdfs',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'pdf_forms',
+        title: 'PDF Forms',
+        description: 'Fill, create, and flatten interactive PDF forms.',
+        icon: FileCheck,
+        href: '/pdf_forms',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'pdf_archive',
+        title: 'PDF/A Convert & Validate',
+        description: 'Convert an archival PDF copy or validate an existing PDF.',
+        icon: FileCheck,
+        href: '/pdf_archive',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'repair_pdf',
+        title: 'Repair PDF',
+        description: 'Try recovering pages from a damaged PDF.',
+        icon: FileText,
+        href: '/repair_pdf',
+        color: '#E5322D',
+        status: 'active'
+    },
+    {
+        id: 'pdf_bookmarks',
+        title: 'PDF Bookmarks',
+        description: 'Create and edit the document outline.',
+        icon: Type,
+        href: '/pdf_bookmarks',
+        color: '#E5322D',
+        status: 'active'
+    },
     // --- Active Tools ---
     {
         id: 'merge_pdf',
@@ -52,8 +160,8 @@ export const tools = [
     },
     {
         id: 'pdf_to_jpg',
-        title: 'PDF to JPG',
-        description: 'Convert each PDF page into a JPG or extract all images contained in a PDF.',
+        title: 'PDF to Images',
+        description: 'Render pages as JPG, PNG, WebP, or TIFF.',
         icon: Image,
         href: '/pdf_to_jpg',
         color: '#E5322D',
@@ -61,8 +169,8 @@ export const tools = [
     },
     {
         id: 'jpg_to_pdf',
-        title: 'JPG to PDF',
-        description: 'Convert JPG images to PDF in seconds. Easily adjust orientation and margins.',
+        title: 'Images to PDF',
+        description: 'Combine JPG, PNG, WebP, and TIFF files with adjustable orientation and margins.',
         icon: Image,
         href: '/jpg_to_pdf',
         color: '#E5322D',

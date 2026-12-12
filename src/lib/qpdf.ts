@@ -2,10 +2,11 @@ import type { QpdfRunError, QpdfRunner } from 'qpdf-run';
 
 type Operation =
     | { kind: 'protect' | 'unlock'; password: string }
-    | { kind: 'compress' };
+    | { kind: 'compress'; optimizeImages?: boolean }
+    | { kind: 'repair' | 'sanitize' };
 
 export async function processPdf(file: File, operation: Operation): Promise<Blob> {
-    if (operation.kind !== 'compress' && operation.password.includes('\0')) {
+    if ('password' in operation && operation.password.includes('\0')) {
         throw new Error('Passwords cannot contain null characters.');
     }
     if (operation.kind === 'protect' && new TextEncoder().encode(operation.password).length > 127) {
@@ -37,6 +38,13 @@ export async function processPdf(file: File, operation: Operation): Promise<Blob
                 break;
             case 'compress':
                 args = ['--object-streams=generate', '--recompress-flate', '--compression-level=9'];
+                if (operation.optimizeImages) args.push('--optimize-images');
+                break;
+            case 'repair':
+                args = [];
+                break;
+            case 'sanitize':
+                args = ['--remove-info', '--remove-metadata', '--object-streams=generate'];
                 break;
         }
 

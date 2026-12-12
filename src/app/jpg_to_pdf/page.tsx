@@ -5,6 +5,7 @@ import { PDFDocument } from 'pdf-lib';
 import ToolLayout from '@/components/ToolLayout';
 import Dropzone from '@/components/Dropzone';
 import { Reorder } from 'framer-motion';
+import { imageAccept, pngFrames } from '@/lib/browser-images';
 import { X, Image as ImageIcon, Download, ArrowRight, Loader2 } from 'lucide-react';
 
 export default function JpgToPdf() {
@@ -29,10 +30,7 @@ export default function JpgToPdf() {
         try {
             const pdfDoc = await PDFDocument.create();
 
-            for (const file of files) {
-                const arrayBuffer = await file.arrayBuffer();
-                const image = file.type === 'image/png' || /\.png$/i.test(file.name)
-                    ? await pdfDoc.embedPng(arrayBuffer) : await pdfDoc.embedJpg(arrayBuffer);
+            function appendImage(image: Awaited<ReturnType<PDFDocument['embedPng']>>) {
                 const [pageWidth, pageHeight] = orientation === 'image'
                     ? [image.width + margin * 2, image.height + margin * 2]
                     : orientation === 'landscape' ? [841.89, 595.28] : [595.28, 841.89];
@@ -44,6 +42,15 @@ export default function JpgToPdf() {
                     ...scaled,
                 });
             }
+            for (const file of files) {
+                if (file.type === 'image/jpeg' || /\.jpe?g$/i.test(file.name)) {
+                    appendImage(await pdfDoc.embedJpg(await file.arrayBuffer()));
+                } else if (file.type === 'image/png' || /\.png$/i.test(file.name)) {
+                    appendImage(await pdfDoc.embedPng(await file.arrayBuffer()));
+                } else {
+                    for await (const frame of pngFrames(file)) appendImage(await pdfDoc.embedPng(frame));
+                }
+            }
 
             const pdfBytes = await pdfDoc.save();
             const blob = new Blob([new Uint8Array(pdfBytes)], { type: 'application/pdf' });
@@ -51,7 +58,7 @@ export default function JpgToPdf() {
             setDownloadUrl(url);
         } catch (error) {
             console.error('Error converting images:', error);
-            alert('Failed to convert images. Ensure they are valid JPG/PNG files.');
+            alert(error instanceof Error ? error.message : 'Could not convert the selected images.');
         } finally {
             setIsProcessing(false);
         }
@@ -59,8 +66,8 @@ export default function JpgToPdf() {
 
     return (
         <ToolLayout
-            title="JPG to PDF"
-            description="Convert JPG images to PDF in seconds. Easily adjust orientation and margins."
+            title="Images to PDF"
+            description="Combine JPG, PNG, WebP, and TIFF files into one PDF with your preferred orientation and margins."
         >
             {downloadUrl ? (
                 <div className="text-center bg-white p-8 rounded-xl shadow-lg animate-in fade-in zoom-in duration-300">
@@ -92,7 +99,7 @@ export default function JpgToPdf() {
             ) : files.length === 0 ? (
                 <Dropzone
                     onDrop={handleDrop}
-                    accept={{ 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'] }}
+                    accept={imageAccept}
                     className="max-w-4xl w-full"
                 />
             ) : (
@@ -102,7 +109,7 @@ export default function JpgToPdf() {
                         <h3 className="text-white font-medium text-lg">{files.length} images selected</h3>
                         <Dropzone
                             onDrop={handleDrop}
-                            accept={{ 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'] }}
+                            accept={imageAccept}
                             className="!w-auto !h-auto !bg-[#E5322D] !border-none !text-white !p-2 !rounded-md"
                         />
                     </div>
@@ -126,12 +133,12 @@ export default function JpgToPdf() {
                                     <div className="w-40 h-52 bg-white rounded-lg shadow-md flex flex-col relative overflow-hidden transition-transform group-hover:scale-105">
                                         <div className="flex-1 flex items-center justify-center bg-gray-50 overflow-hidden">
                                             {/* Preview Image */}
-                                            <img
+                                            {/\.tiff?$/i.test(file.name) ? <ImageIcon aria-label="TIFF image" /> : <img
                                                 src={URL.createObjectURL(file)}
                                                 alt={file.name}
                                                 className="w-full h-full object-cover"
                                                 onLoad={(e) => URL.revokeObjectURL((e.target as HTMLImageElement).src)}
-                                            />
+                                            />}
                                         </div>
                                         <div className="h-10 px-2 bg-white border-t flex items-center justify-center text-xs text-center text-gray-600 truncate">
                                             {file.name}

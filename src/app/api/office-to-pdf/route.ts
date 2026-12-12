@@ -1,27 +1,16 @@
 import { officeFormats } from '@/lib/office-formats';
+import { gotenbergUrl } from '@/lib/server/gotenberg';
 import { readUpload, UploadError } from '@/lib/server/upload';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-function conversionUrl() {
-    const origin = process.env.GOTENBERG_URL?.trim();
-    if (!origin) return null;
-    try {
-        const base = new URL(origin.endsWith('/') ? origin : origin + '/');
-        if (base.protocol !== 'http:' && base.protocol !== 'https:') return null;
-        return new URL('forms/libreoffice/convert', base);
-    } catch {
-        return null;
-    }
-}
-
 export function GET() {
-    return Response.json({ available: Boolean(conversionUrl()) });
+    return Response.json({ available: Boolean(gotenbergUrl('forms/libreoffice/convert')) });
 }
 
 export async function POST(request: Request) {
-    const target = conversionUrl();
+    const target = gotenbergUrl('forms/libreoffice/convert');
     if (!target) return Response.json({ error: 'Office conversion is unavailable on this server.' }, { status: 503 });
 
     const kind = new URL(request.url).searchParams.get('kind');

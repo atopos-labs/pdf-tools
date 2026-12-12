@@ -21,10 +21,10 @@ export default function ToolCard({ title, description, href, icon: Icon, color =
                 className
             )}
         >
-            {status === 'coming_soon' && (
+            {(status === 'coming_soon' || status === 'setup_required') && (
                 <div className="absolute top-4 right-4 z-10">
                     <span className="bg-[#FFD700] text-[#1F2937] text-xs font-black px-3 py-1.5 rounded-full uppercase tracking-wide shadow-sm transform rotate-3 inline-block">
-                        Coming Soon 🚧
+                        {status === 'setup_required' ? 'Setup required' : 'Coming soon'}
                     </span>
                 </div>
             )}
